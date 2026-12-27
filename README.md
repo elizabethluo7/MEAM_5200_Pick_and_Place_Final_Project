@@ -17,8 +17,15 @@ The camera observes AprilTags on the blocks. We use the estimated block poses to
 - Tuned grasp timing and arm motion to intercept moving blocks.
 - Reused fixed poses where the geometry was predictable, reducing repeated inverse kinematics calculations.
 
-## What changed on hardware
+## Hardware trials
 
-A pose that worked in simulation could miss the block on the physical arm. Camera calibration and observation angle both affected the grasp target. For the rotating platform, I also had to account for how long the arm took to reach that target. Those two problems called for different adjustments, even though both could look like a missed grasp.
+| Task | Grasped | Successfully stacked |
+| --- | ---: | ---: |
+| Stationary blocks | 24 of 28 | 24 of 28 |
+| Moving blocks | 6 of 7 | 2 of 7 |
+
+We stacked all four stationary blocks in three of seven runs. Every stationary block we picked up made it onto the stack. Pose estimates were less reliable near the edge of the camera view, so we adjusted the observation pose and approached vertically.
+
+The rotating platform exposed a different problem. Visual detections sometimes dropped out, so we moved to a known interception pose and waited for a block. We caught six blocks, but only two stayed on the stack. Releasing a block too high could destabilize the tower.
 
 Course policy limits source code sharing. This page documents the project and hardware demonstration.
